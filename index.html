@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[NOMBRE DE LA ASOCIACIÓN] — Nadie debería dormir en la calle</title>
+<meta name="description" content="Asociación sin ánimo de lucro por el derecho a la vivienda y contra el sinhogarismo en España.">
+
+<!-- ===================================================================
+     NOTA PARA QUIEN EDITA ESTE ARCHIVO
+     Todo lo que aparece [ENTRE CORCHETES] son datos que TIENES QUE
+     sustituir por los reales antes de publicar. Se ven resaltados en
+     amarillo en la página para que no se te escape ninguno.
+     Al final del archivo hay una sección "Antes de publicar" con la
+     lista completa: bórrala cuando termines.
+     =================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --noche:#1B1E26;
+  --asfalto:#3A3F4B;
+  --oro:#C9922C;
+  --oro-claro:#E8C169;
+  --plata:#C3C8CF;
+  --hormigon:#DFDDD6;
+  --papel:#F3F2EE;
+  --tinta:#12141A;
+
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --texto:"Newsreader",Georgia,serif;
+  --dato:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ancho:1180px;
+  --gutter:clamp(1.25rem,4vw,3rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--hormigon);
+  color:var(--tinta);
+  font-family:var(--texto);
+  font-size:clamp(1.02rem,.45vw + .92rem,1.18rem);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:0}
+p{margin:0 0 1.1em}
+a{color:inherit}
+
+.env{width:min(100% - var(--gutter)*2,var(--ancho));margin-inline:auto}
+
+.eyebrow{
+  font-family:var(--dato);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--asfalto);margin:0 0 1.1rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:currentColor;opacity:.28}
+
+/* --- marcador de dato pendiente ------------------------------------ */
+.rellenar{
+  background:#FFE9A8;box-shadow:0 0 0 2px #FFE9A8;
+  border-radius:2px;font-style:normal;
+}
+
+/* --- barra de borrador (BORRAR AL PUBLICAR) ------------------------ */
+.borrador{
+  position:fixed;inset-inline:0;bottom:0;z-index:90;
+  background:var(--tinta);color:var(--papel);
+  font-family:var(--dato);font-size:.74rem;letter-spacing:.04em;
+  padding:.6rem var(--gutter);display:flex;gap:1rem;
+  align-items:center;justify-content:center;text-align:center;
+}
+.borrador b{color:var(--oro-claro);font-weight:500}
+
+/* --- cabecera ------------------------------------------------------ */
+.cabecera{
+  position:sticky;top:0;z-index:80;
+  background:color-mix(in srgb,var(--hormigon) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid color-mix(in srgb,var(--asfalto) 22%,transparent);
+}
+.cabecera .env{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.marca{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none}
+.marca span{display:block;font-family:var(--dato);font-weight:400;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--asfalto)}
+.nav{display:flex;gap:1.6rem;align-items:center}
+.nav a{font-family:var(--dato);font-size:.76rem;letter-spacing:.05em;text-decoration:none;color:var(--asfalto)}
+.nav a:hover{color:var(--tinta)}
+@media (max-width:760px){.nav a:not(.btn-mini){display:none}}
+
+.btn-mini{
+  background:var(--tinta);color:var(--papel)!important;
+  padding:.5rem .95rem;border-radius:999px;
+}
+.btn-mini:hover{background:var(--oro);color:var(--tinta)!important}
+
+/* --- hero: panel de manta térmica ---------------------------------- */
+.hero{padding:clamp(3rem,7vw,6rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+.hero h1{font-size:clamp(2.6rem,7.2vw,5.1rem)}
+.hero h1 em{font-style:normal;color:var(--oro);}
+.hero .entradilla{
+  font-size:clamp(1.1rem,.6vw + 1rem,1.32rem);
+  max-width:44ch;color:var(--asfalto);margin-top:1.6rem;
+}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+
+.btn{
+  display:inline-block;font-family:var(--dato);font-size:.82rem;letter-spacing:.05em;
+  padding:.9rem 1.5rem;border-radius:999px;text-decoration:none;border:1px solid var(--tinta);
+  background:var(--tinta);color:var(--papel);cursor:pointer;
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.btn:hover{transform:translateY(-2px);background:var(--oro);border-color:var(--oro);color:var(--tinta)}
+.btn.hueco{background:transparent;color:var(--tinta)}
+.btn.hueco:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+
+/* la manta: el elemento firma de la página */
+.manta{
+  position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;
+  background:
+    repeating-linear-gradient(112deg,
+      rgba(255,255,255,.42) 0 2px, rgba(0,0,0,.13) 2px 5px,
+      rgba(255,255,255,.16) 5px 9px, rgba(0,0,0,.06) 9px 13px),
+    repeating-linear-gradient(38deg,
+      rgba(255,255,255,.22) 0 3px, rgba(0,0,0,.10) 3px 8px),
+    linear-gradient(148deg,var(--oro-claro) 0%,var(--oro) 34%,#8A6318 58%,var(--oro-claro) 78%,#6E4E12 100%);
+  box-shadow:0 26px 60px -28px rgba(27,30,38,.7);
+}
+.manta::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(200deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);
+  transform:translateY(-30%);
+}
+.manta figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.2rem;
+  background:linear-gradient(to top,rgba(18,20,26,.9),transparent);
+  color:var(--papel);font-family:var(--dato);font-size:.7rem;line-height:1.5;letter-spacing:.03em;
+}
+
+/* --- cifras -------------------------------------------------------- */
+.cifras{background:var(--noche);color:var(--papel);padding:clamp(3.5rem,7vw,5.5rem) 0}
+.cifras h2{font-size:clamp(1.8rem,3.4vw,2.6rem);max-width:20ch;margin-bottom:2.8rem}
+.rejilla-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:rgba(195,200,207,.22)}
+.cifra{background:var(--noche);padding:1.7rem 1.4rem}
+.cifra .n{font-family:var(--dato);font-weight:500;font-size:clamp(2rem,4.2vw,2.9rem);color:var(--oro-claro);display:block;letter-spacing:-.03em}
+.cifra .l{font-size:.95rem;color:var(--plata);margin:.6rem 0 0;line-height:1.45}
+.fuente{font-family:var(--dato);font-size:.7rem;color:var(--plata);opacity:.75;margin-top:1.8rem}
+.fuente a{color:var(--oro-claro)}
+
+/* --- secciones genéricas ------------------------------------------- */
+.seccion{padding:clamp(3.5rem,7vw,5.5rem) 0}
+.seccion h2{font-size:clamp(1.9rem,4vw,3rem);max-width:22ch;margin-bottom:1.4rem}
+.intro{max-width:60ch;color:var(--asfalto);font-size:1.08rem}
+
+.lineas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin-top:3rem}
+.linea{
+  background:var(--papel);border:1px solid color-mix(in srgb,var(--asfalto) 18%,transparent);
+  border-radius:4px;padding:1.7rem 1.5rem 1.9rem;
+}
+.linea .clave{font-family:var(--dato);font-size:.7rem;letter-spacing:.14em;color:var(--oro);text-transform:uppercase}
+.linea h3{font-size:1.32rem;margin:.8rem 0 .7rem}
+.linea p{font-size:.98rem;color:var(--asfalto);margin:0}
+
+/* --- manifiesto y firmas ------------------------------------------- */
+.manifiesto{background:var(--papel);border-block:1px solid color-mix(in srgb,var(--asfalto) 20%,transparent)}
+.mani-grid{display:grid;grid-template-columns:1fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:940px){.mani-grid{grid-template-columns:1fr}}
+
+.exigencias{list-style:none;margin:2rem 0 0;padding:0;counter-reset:ex}
+.exigencias li{
+  counter-increment:ex;position:relative;padding:1.15rem 0 1.15rem 3.2rem;
+  border-top:1px solid color-mix(in srgb,var(--asfalto) 20%,transparent);
+}
+.exigencias li:last-child{border-bottom:1px solid color-mix(in srgb,var(--asfalto) 20%,transparent)}
+.exigencias li::before{
+  content:counter(ex,decimal-leading-zero);position:absolute;left:0;top:1.25rem;
+  font-family:var(--dato);font-size:.78rem;color:var(--oro);letter-spacing:.05em;
+}
+.exigencias strong{font-family:var(--display);font-weight:600;display:block;margin-bottom:.25rem;font-size:1.06rem}
+.exigencias span{font-size:.97rem;color:var(--asfalto)}
+
+.panel-firma{
+  background:var(--noche);color:var(--papel);border-radius:5px;
+  padding:clamp(1.6rem,3vw,2.2rem);position:sticky;top:88px;
+}
+@media (max-width:940px){.panel-firma{position:static}}
+.contador{font-family:var(--dato);font-weight:500;font-size:clamp(2.6rem,6vw,3.6rem);color:var(--oro-claro);letter-spacing:-.04em;line-height:1}
+.contador-l{font-family:var(--dato);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plata);margin:.5rem 0 1.8rem}
+
+.campo{margin-bottom:1rem}
+.campo label{display:block;font-family:var(--dato);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plata);margin-bottom:.4rem}
+.campo input,.campo select{
+  width:100%;padding:.75rem .85rem;border-radius:3px;
+  border:1px solid rgba(195,200,207,.32);background:rgba(255,255,255,.06);
+  color:var(--papel);font-family:var(--texto);font-size:1rem;
+}
+.campo input:focus-visible,.campo select:focus-visible{outline:2px solid var(--oro-claro);outline-offset:1px;border-color:transparent}
+.campo select option{background:var(--noche)}
+
+.consentimiento{display:flex;gap:.7rem;align-items:flex-start;margin:1.3rem 0;font-size:.85rem;color:var(--plata);line-height:1.5}
+.consentimiento input{margin-top:.25rem;accent-color:var(--oro);flex-shrink:0;width:16px;height:16px}
+.consentimiento a{color:var(--oro-claro)}
+
+.btn-firmar{
+  width:100%;background:var(--oro);color:var(--tinta);border:none;
+  font-family:var(--dato);font-size:.85rem;letter-spacing:.06em;
+  padding:.95rem;border-radius:999px;cursor:pointer;
+  transition:transform .18s ease,background .18s ease;
+}
+.btn-firmar:hover{transform:translateY(-2px);background:var(--oro-claro)}
+.btn-firmar:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.aviso-form{
+  margin-top:1rem;font-family:var(--dato);font-size:.74rem;line-height:1.55;
+  padding:.8rem .9rem;border-radius:3px;border:1px dashed rgba(195,200,207,.4);color:var(--plata);
+}
+.aviso-form.ok{border-style:solid;border-color:var(--oro);color:var(--oro-claro)}
+.aviso-form.error{border-style:solid;border-color:#E08A6E;color:#E08A6E}
+
+/* --- colabora ------------------------------------------------------ */
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:2.5rem}
+@media (max-width:840px){.dos-col{grid-template-columns:1fr}}
+.tarjeta{border:1px solid color-mix(in srgb,var(--asfalto) 20%,transparent);border-radius:4px;padding:1.8rem 1.6rem;background:var(--papel)}
+.tarjeta h3{font-size:1.3rem;margin-bottom:.7rem}
+.tarjeta p{font-size:.97rem;color:var(--asfalto)}
+.tarjeta.bloqueada{background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(58,63,75,.045) 12px 24px);border-style:dashed}
+.candado{font-family:var(--dato);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);display:block;margin-bottom:.8rem}
+
+/* --- transparencia ------------------------------------------------- */
+.transparencia{background:var(--noche);color:var(--papel)}
+.transparencia .intro{color:var(--plata)}
+.transparencia .linea{background:rgba(255,255,255,.04);border-color:rgba(195,200,207,.2)}
+.transparencia .linea p{color:var(--plata)}
+
+/* --- legal --------------------------------------------------------- */
+.legal{background:var(--papel)}
+.legal h2{margin-bottom:2rem}
+.acordeon{border-top:1px solid color-mix(in srgb,var(--asfalto) 22%,transparent)}
+.acordeon:last-of-type{border-bottom:1px solid color-mix(in srgb,var(--asfalto) 22%,transparent)}
+.acordeon summary{
+  cursor:pointer;padding:1.25rem 0;font-family:var(--display);font-weight:600;font-size:1.12rem;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.acordeon summary::-webkit-details-marker{display:none}
+.acordeon summary::after{content:"+";font-family:var(--dato);font-size:1.3rem;color:var(--oro);flex-shrink:0}
+.acordeon[open] summary::after{content:"–"}
+.acordeon-cuerpo{padding:0 0 1.6rem;max-width:74ch;font-size:.97rem;color:var(--asfalto)}
+.acordeon-cuerpo h4{font-size:.98rem;margin:1.3rem 0 .4rem;font-weight:600}
+.acordeon-cuerpo ul{padding-left:1.1rem;margin:0 0 1em}
+.acordeon-cuerpo li{margin-bottom:.35rem}
+
+/* --- pie ----------------------------------------------------------- */
+.pie{background:var(--tinta);color:var(--plata);padding:3.5rem 0 5rem;font-size:.9rem}
+.pie-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.pie-grid{grid-template-columns:1fr}}
+.pie h4{font-family:var(--dato);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:.9rem;font-weight:400}
+.pie a{color:var(--plata)}
+.pie .marca{color:var(--papel);font-size:1.15rem}
+
+/* --- checklist (BORRAR AL PUBLICAR) -------------------------------- */
+.checklist{background:#FFF8E4;border-block:3px solid var(--oro);padding:clamp(2.5rem,5vw,3.5rem) 0}
+.checklist h2{font-size:1.7rem;margin-bottom:.8rem}
+.checklist ol{padding-left:1.3rem;max-width:70ch}
+.checklist li{margin-bottom:.8rem;font-size:.98rem}
+
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="env">
+    <a class="marca" href="#inicio">
+      <em class="rellenar">[NOMBRE DE LA ASOCIACIÓN]</em>
+      <span>Asociación sin ánimo de lucro</span>
+    </a>
+    <nav class="nav">
+      <a href="#cifras">La situación</a>
+      <a href="#accion">Qué hacemos</a>
+      <a href="#manifiesto">Manifiesto</a>
+      <a href="#colabora">Colabora</a>
+      <a href="#firmar" class="btn-mini">Firmar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="env hero-grid">
+      <div class="hero-texto">
+        <p class="eyebrow">Derecho a la vivienda · España</p>
+        <h1>Una manta de<br><em>emergencia</em><br>no es una casa.</h1>
+        <p class="entradilla">Somos una asociación formada por personas que han dormido en la calle y por quienes creen que eso no debería pasarle a nadie. Acompañamos, informamos y exigimos que la vivienda deje de ser una lotería.</p>
+        <div class="acciones">
+          <a class="btn" href="#firmar">Firma el manifiesto</a>
+          <a class="btn hueco" href="#accion">Qué hacemos</a>
+        </div>
+      </div>
+
+      <figure class="manta" role="img" aria-label="Textura de una manta térmica de emergencia dorada">
+        <figcaption>La manta térmica dorada es lo primero que recibe alguien que pasa la noche fuera. Es también la prueba de que llegamos tarde.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CIFRAS ============ -->
+  <section class="cifras" id="cifras">
+    <div class="env">
+      <p class="eyebrow" style="color:var(--plata)">La situación</p>
+      <h2>No es un problema pequeño. Es un problema invisible.</h2>
+
+      <div class="rejilla-cifras">
+        <div class="cifra"><span class="n" data-hasta="28552">0</span><p class="l">personas sin hogar atendidas en centros de alojamiento y restauración en España (INE, 2022)</p></div>
+        <div class="cifra"><span class="n" data-hasta="37117">0</span><p class="l">cifra real estimada, contando a quienes no acceden a ningún recurso</p></div>
+        <div class="cifra"><span class="n" data-hasta="59.6" data-sufijo="%">0</span><p class="l">presenta algún síntoma depresivo</p></div>
+        <div class="cifra"><span class="n" data-hasta="26.8" data-sufijo="%">0</span><p class="l">se quedó sin hogar después de perder el trabajo</p></div>
+      </div>
+
+      <p class="fuente">Fuentes: <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=estadistica_C&amp;cid=1254736176925&amp;menu=ultiDatos&amp;idp=1254735976608" target="_blank" rel="noopener">Encuesta sobre las personas sin hogar 2022, INE</a> y estimación de <a href="https://www.hogarsi.org/personas-situacion-sinhogarismo-espana/" target="_blank" rel="noopener">HOGAR SÍ</a>. Verifica estos datos y su fecha antes de publicar.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ HACEMOS ============ -->
+  <section class="seccion" id="accion">
+    <div class="env">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Tres cosas, bien hechas.</h2>
+      <p class="intro">No queremos abarcarlo todo. Empezamos por lo que sabemos hacer y por lo que nadie más está cubriendo en <em class="rellenar">[TU CIUDAD]</em>.</p>
+
+      <div class="lineas">
+        <article class="linea">
+          <span class="clave">Acompañar</span>
+          <h3>Trámites que abren puertas</h3>
+          <p>Ayudamos a conseguir el empadronamiento sin domicilio fijo, la tarjeta sanitaria, el DNI y la solicitud del Ingreso Mínimo Vital. Sin esos papeles no hay salida posible.</p>
+        </article>
+        <article class="linea">
+          <span class="clave">Informar</span>
+          <h3>Un mapa de recursos actualizado</h3>
+          <p>Dónde hay cama esta noche, dónde ducharse, dónde guardar tus cosas, dónde comer. Información verificada y al día, no listados de hace tres años.</p>
+        </article>
+        <article class="linea">
+          <span class="clave">Reivindicar</span>
+          <h3>Presión pública con datos</h3>
+          <p>Recogemos firmas, publicamos lo que vemos y llevamos las demandas a los responsables políticos que pueden cambiarlo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MANIFIESTO Y FIRMAS ============ -->
+  <section class="seccion manifiesto" id="manifiesto">
+    <div class="env">
+      <div class="mani-grid">
+        <div>
+          <p class="eyebrow">Manifiesto</p>
+          <h2>Lo que pedimos.</h2>
+          <p class="intro">Estas son nuestras demandas a las administraciones responsables de la política de vivienda y de servicios sociales. <em class="rellenar">[SUSTITUYE ESTE TEXTO Y LOS CINCO PUNTOS POR TUS PROPIAS DEMANDAS. Escríbelas como exigencias concretas y verificables: son más difíciles de ignorar y más fáciles de defender.]</em></p>
+
+          <ol class="exigencias">
+            <li><strong>Empadronamiento garantizado sin domicilio fijo</strong><span>Que ningún ayuntamiento pueda negarlo ni retrasarlo, porque de él dependen la sanidad, las ayudas y el derecho a trabajar.</span></li>
+            <li><strong>Plazas de alojamiento suficientes y dignas</strong><span>Con datos públicos de ocupación real, actualizados y auditables municipio a municipio.</span></li>
+            <li><strong>Ampliación de los programas Housing First</strong><span>Vivienda estable primero y acompañamiento después: es el modelo con mejores resultados demostrados.</span></li>
+            <li><strong>Ingreso Mínimo Vital sin barreras administrativas</strong><span>Que quien no tiene domicilio ni certificado pueda solicitarlo y cobrarlo sin un laberinto de requisitos.</span></li>
+            <li><strong>Fin de las ordenanzas que multan la pobreza</strong><span>Sancionar a quien duerme en la calle no resuelve nada: solo encarece salir de ella.</span></li>
+          </ol>
+        </div>
+
+        <!-- ---- formulario de firma ---- -->
+        <div class="panel-firma" id="firmar">
+          <div class="contador" id="contador">0</div>
+          <p class="contador-l">Firmas recogidas</p>
+
+          <div class="campo">
+            <label for="f-nombre">Nombre y apellidos</label>
+            <input type="text" id="f-nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="f-email">Correo electrónico</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="f-provincia">Provincia</label>
+            <select id="f-provincia" name="provincia">
+              <option value="">Selecciona…</option>
+              <option>A Coruña</option><option>Álava</option><option>Albacete</option><option>Alicante</option>
+              <option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option>
+              <option>Baleares</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option>
+              <option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ceuta</option>
+              <option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option>
+              <option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option>
+              <option>Huesca</option><option>Jaén</option><option>La Rioja</option><option>Las Palmas</option>
+              <option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option>
+              <option>Málaga</option><option>Melilla</option><option>Murcia</option><option>Navarra</option>
+              <option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option>
+              <option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option>
+              <option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option>
+              <option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option>
+            </select>
+          </div>
+
+          <label class="consentimiento">
+            <input type="checkbox" id="f-consent" required>
+            <span>He leído la <a href="#privacidad">política de privacidad</a> y acepto que mis datos se usen únicamente para registrar esta firma y entregarla a sus destinatarios.</span>
+          </label>
+
+          <button class="btn-firmar" id="btn-firmar" type="button">Añadir mi firma</button>
+          <div class="aviso-form" id="aviso-form" role="status" aria-live="polite">
+            El formulario todavía no está conectado a ningún servicio. Configura <code>ENDPOINT_FIRMAS</code> en el código antes de publicar.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLABORA ============ -->
+  <section class="seccion" id="colabora">
+    <div class="env">
+      <p class="eyebrow">Colabora</p>
+      <h2>Hace falta gente antes que dinero.</h2>
+      <p class="intro">Somos una asociación joven. Lo más útil ahora mismo no es una transferencia, sino tiempo, contactos y difusión.</p>
+
+      <div class="dos-col">
+        <article class="tarjeta">
+          <h3>Echa una mano</h3>
+          <p>Acompañamiento en gestiones, reparto, traducción, diseño, contabilidad o simplemente correr la voz. Escríbenos a <em class="rellenar">[correo@tudominio.org]</em> y te contamos qué hace falta esta semana.</p>
+        </article>
+
+        <article class="tarjeta bloqueada">
+          <span class="candado">Aún no disponible</span>
+          <h3>Donaciones</h3>
+          <p>No aceptamos donaciones todavía. Se activarán cuando la asociación esté inscrita en el Registro de Asociaciones y tenga CIF y cuenta propia a su nombre. Pedir dinero antes de eso sería, además de ilegal en varios aspectos, una mala forma de empezar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRANSPARENCIA ============ -->
+  <section class="seccion transparencia">
+    <div class="env">
+      <p class="eyebrow" style="color:var(--plata)">Transparencia</p>
+      <h2>Todo a la vista.</h2>
+      <p class="intro">La confianza es lo único que tenemos. Estos compromisos no son decorativos: si alguno deja de cumplirse, dilo públicamente.</p>
+
+      <div class="lineas">
+        <article class="linea">
+          <span class="clave">Cuentas</span>
+          <h3>Publicadas cada año</h3>
+          <p>Ingresos, gastos y destino de cada partida, en abierto y descargables, aprobados en asamblea.</p>
+        </article>
+        <article class="linea">
+          <span class="clave">Gobierno</span>
+          <h3>Decisiones colegiadas</h3>
+          <p>Ninguna persona decide sola sobre las ayudas. Quien pueda beneficiarse de un acuerdo se abstiene de votarlo.</p>
+        </article>
+        <article class="linea">
+          <span class="clave">Datos</span>
+          <h3>Mínimos y protegidos</h3>
+          <p>Solo recogemos lo imprescindible, no lo cedemos a terceros y lo borramos cuando deja de hacer falta.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEGAL ============ -->
+  <section class="seccion legal" id="legal">
+    <div class="env">
+      <p class="eyebrow">Información legal</p>
+      <h2>Aviso legal, privacidad y cookies.</h2>
+
+      <details class="acordeon" id="aviso-legal">
+        <summary>Aviso legal e identificación del titular</summary>
+        <div class="acordeon-cuerpo">
+          <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se facilitan los siguientes datos:</p>
+          <ul>
+            <li><strong>Denominación:</strong> <em class="rellenar">[NOMBRE COMPLETO DE LA ASOCIACIÓN]</em></li>
+            <li><strong>CIF:</strong> <em class="rellenar">[CIF]</em></li>
+            <li><strong>Domicilio social:</strong> <em class="rellenar">[DIRECCIÓN COMPLETA]</em></li>
+            <li><strong>Correo de contacto:</strong> <em class="rellenar">[correo@tudominio.org]</em></li>
+            <li><strong>Datos registrales:</strong> inscrita en el <em class="rellenar">[Registro Nacional / Autonómico]</em> de Asociaciones con el número <em class="rellenar">[Nº]</em>, con fecha <em class="rellenar">[FECHA]</em></li>
+          </ul>
+          <h4>Objeto</h4>
+          <p>Este sitio web tiene finalidad informativa y de sensibilización. El acceso es gratuito y no requiere registro, salvo para la firma voluntaria del manifiesto.</p>
+          <h4>Propiedad intelectual</h4>
+          <p>Los contenidos propios de este sitio pueden reutilizarse citando la fuente. Los datos estadísticos citados pertenecen a sus fuentes originales, referenciadas en cada caso.</p>
+          <h4>Responsabilidad</h4>
+          <p>La información sobre recursos sociales se ofrece de buena fe y se revisa periódicamente, pero puede cambiar sin previo aviso. Confirma siempre la disponibilidad con el recurso correspondiente.</p>
+        </div>
+      </details>
+
+      <details class="acordeon" id="privacidad">
+        <summary>Política de privacidad</summary>
+        <div class="acordeon-cuerpo">
+          <p>De acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD):</p>
+          <h4>Responsable del tratamiento</h4>
+          <p><em class="rellenar">[NOMBRE DE LA ASOCIACIÓN]</em>, CIF <em class="rellenar">[CIF]</em>, con domicilio en <em class="rellenar">[DIRECCIÓN]</em>. Contacto: <em class="rellenar">[correo@tudominio.org]</em>.</p>
+          <h4>Qué datos tratamos y para qué</h4>
+          <ul>
+            <li><strong>Firma del manifiesto:</strong> nombre, correo electrónico y provincia, con la finalidad exclusiva de registrar la firma, verificar que no está duplicada y entregar el listado a sus destinatarios.</li>
+            <li><strong>Contacto por correo:</strong> los datos que nos facilites en tu mensaje, para poder responderte.</li>
+          </ul>
+          <h4>Base jurídica</h4>
+          <p>Tu consentimiento explícito (art. 6.1.a RGPD), que puedes retirar en cualquier momento sin que ello afecte a la licitud del tratamiento anterior.</p>
+          <h4>Conservación</h4>
+          <p>Los datos de las firmas se conservan hasta la entrega del manifiesto a sus destinatarios y, como máximo, <em class="rellenar">[PLAZO, por ejemplo 12 meses]</em> desde su recogida. Después se eliminan.</p>
+          <h4>Destinatarios</h4>
+          <p>No cedemos datos a terceros con fines comerciales. El listado de firmantes se entrega a los destinatarios del manifiesto <em class="rellenar">[indica si se entrega con nombres o de forma agregada]</em>. Los datos se alojan en <em class="rellenar">[NOMBRE DEL PROVEEDOR DEL FORMULARIO Y DEL HOSTING]</em>, que actúa como encargado del tratamiento.</p>
+          <h4>Tus derechos</h4>
+          <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <em class="rellenar">[correo@tudominio.org]</em>. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+          <h4>Menores</h4>
+          <p>Este formulario está dirigido a personas mayores de 14 años.</p>
+        </div>
+      </details>
+
+      <details class="acordeon" id="cookies">
+        <summary>Política de cookies</summary>
+        <div class="acordeon-cuerpo">
+          <p>Este sitio <strong>no utiliza cookies propias ni de terceros</strong>, ni de analítica, ni de publicidad, ni de redes sociales. Por eso no verás ningún banner de consentimiento: no hay nada que consentir.</p>
+          <p>Si en el futuro añades analítica, píxeles, vídeos incrustados o botones de redes sociales, esta sección deja de ser válida y pasarás a necesitar un banner de consentimiento previo conforme a la guía de la AEPD.</p>
+          <h4>Recursos externos</h4>
+          <p>La página carga tipografías desde Google Fonts y una biblioteca de animación desde un CDN. Esto implica que tu dirección IP se comunica a esos servidores. Para evitarlo, descarga las fuentes y el script y sírvelos desde tu propio dominio.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="env pie-grid">
+    <div>
+      <p class="marca rellenar" style="font-family:var(--display);font-weight:800">[NOMBRE DE LA ASOCIACIÓN]</p>
+      <p>Asociación sin ánimo de lucro inscrita en el Registro de Asociaciones con el nº <em class="rellenar">[Nº]</em>.</p>
+      <p><em class="rellenar">[correo@tudominio.org]</em></p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <p><a href="#cifras">La situación</a><br><a href="#accion">Qué hacemos</a><br><a href="#manifiesto">Manifiesto</a><br><a href="#colabora">Colabora</a></p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <p><a href="#aviso-legal">Aviso legal</a><br><a href="#privacidad">Privacidad</a><br><a href="#cookies">Cookies</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================================================================
+     BORRAR ESTA SECCIÓN Y LA BARRA INFERIOR ANTES DE PUBLICAR
+     =================================================================== -->
+<section class="checklist">
+  <div class="env">
+    <p class="eyebrow">Solo para ti · borra esta sección antes de publicar</p>
+    <h2>Antes de publicar</h2>
+    <ol>
+      <li>Constituye legalmente la asociación: acta fundacional, estatutos y <strong>tres personas fundadoras</strong> como mínimo. Después, inscripción en el Registro de Asociaciones (nacional o de tu comunidad) y solicitud del CIF en Hacienda. Sin esto, los datos del aviso legal no existen y la web no puede publicarse.</li>
+      <li>Sustituye <strong>todos</strong> los textos resaltados en amarillo. Busca <code>rellenar</code> en el código para encontrarlos.</li>
+      <li>Conecta el formulario: crea un formulario en un servicio con contrato de encargado de tratamiento y servidores en la UE, y pega su URL en <code>ENDPOINT_FIRMAS</code>, arriba del bloque de script.</li>
+      <li>Pon el número real de firmas en <code>FIRMAS_INICIALES</code>. Inflar ese contador es engañar a la gente y se detecta enseguida.</li>
+      <li>Revisa la política de privacidad con alguien que sepa: recoger firmas te convierte en responsable de tratamiento con obligaciones reales.</li>
+      <li>Descarga las fuentes y GSAP a tu propio servidor si quieres evitar la transferencia de IPs a terceros.</li>
+      <li>Borra esta sección (<code>&lt;section class="checklist"&gt;</code>) y la barra <code>&lt;div class="borrador"&gt;</code> del final.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="borrador">
+  <span><b>BORRADOR</b> — faltan datos por rellenar. No publiques esta página todavía.</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ====================================================================
+   CONFIGURACIÓN — edita estas dos líneas
+   ==================================================================== */
+const ENDPOINT_FIRMAS = "";   // URL del servicio de formularios. Vacío = desactivado.
+const FIRMAS_INICIALES = 0;   // Número REAL de firmas ya recogidas.
+/* ==================================================================== */
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- GSAP: entradas al hacer scroll y coreografía de portada ---- */
+if (!reduce && window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({ defaults:{ ease:"power2.out" } });
+  tl.from(".hero .eyebrow", { y:20, opacity:0, duration:.5 })
+    .from(".hero h1",       { y:44, opacity:0, duration:.8 }, "-=.28")
+    .from(".hero .entradilla",{ y:26, opacity:0, duration:.6 }, "-=.5")
+    .from(".acciones .btn", { y:20, opacity:0, duration:.5, stagger:.08 }, "-=.4")
+    .from(".manta",         { y:60, opacity:0, scale:.97, duration:1 }, "-=.9");
+
+  // brillo que recorre la manta térmica
+  gsap.to(".manta::after", { duration:0 }); // no animable directamente
+  gsap.fromTo(".manta",
+    { "--brillo":"0%" },
+    { backgroundPosition:"120% 0%", duration:14, repeat:-1, yoyo:true, ease:"sine.inOut" });
+
+  // secciones
+  gsap.utils.toArray(".seccion .env > *, .cifras .env > *").forEach((el) => {
+    gsap.from(el, {
+      scrollTrigger:{ trigger:el, start:"top 86%", toggleActions:"play none none reverse" },
+      y:38, opacity:0, duration:.7
+    });
+  });
+
+  gsap.utils.toArray(".lineas, .dos-col").forEach((grupo) => {
+    gsap.from(grupo.children, {
+      scrollTrigger:{ trigger:grupo, start:"top 82%" },
+      y:44, opacity:0, duration:.65, stagger:.09
+    });
+  });
+
+  gsap.from(".exigencias li", {
+    scrollTrigger:{ trigger:".exigencias", start:"top 82%" },
+    x:-24, opacity:0, duration:.55, stagger:.07
+  });
+}
+
+/* ---- contadores de cifras ---- */
+function animarCifra(el){
+  const hasta = parseFloat(el.dataset.hasta);
+  const suf = el.dataset.sufijo || "";
+  const dec = String(hasta).includes(".") ? 1 : 0;
+  if (reduce || !window.gsap){
+    el.textContent = hasta.toLocaleString("es-ES",{minimumFractionDigits:dec}) + suf;
+    return;
+  }
+  const obj = { v:0 };
+  gsap.to(obj, {
+    v:hasta, duration:1.6, ease:"power2.out",
+    scrollTrigger:{ trigger:el, start:"top 88%", once:true },
+    onUpdate(){
+      el.textContent = obj.v.toLocaleString("es-ES",{
+        minimumFractionDigits:dec, maximumFractionDigits:dec }) + suf;
+    }
+  });
+}
+document.querySelectorAll(".cifra .n").forEach(animarCifra);
+
+/* ---- contador de firmas ---- */
+let firmas = FIRMAS_INICIALES;
+const elContador = document.getElementById("contador");
+function pintarContador(){ elContador.textContent = firmas.toLocaleString("es-ES"); }
+pintarContador();
+
+/* ---- envío del formulario ---- */
+const aviso = document.getElementById("aviso-form");
+const boton = document.getElementById("btn-firmar");
+
+function mensaje(texto, tipo){
+  aviso.textContent = texto;
+  aviso.className = "aviso-form" + (tipo ? " " + tipo : "");
+}
+
+if (!ENDPOINT_FIRMAS) boton.disabled = true;
+
+boton.addEventListener("click", async () => {
+  const nombre = document.getElementById("f-nombre").value.trim();
+  const email = document.getElementById("f-email").value.trim();
+  const provincia = document.getElementById("f-provincia").value;
+  const consent = document.getElementById("f-consent").checked;
+
+  if (nombre.length < 3)  return mensaje("Escribe tu nombre y apellidos.", "error");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return mensaje("Ese correo no parece válido.", "error");
+  if (!provincia)         return mensaje("Selecciona tu provincia.", "error");
+  if (!consent)           return mensaje("Necesitamos tu consentimiento para registrar la firma.", "error");
+
+  boton.disabled = true;
+  mensaje("Enviando…");
+
+  try {
+    const r = await fetch(ENDPOINT_FIRMAS, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify({ nombre, email, provincia, fecha:new Date().toISOString() })
+    });
+    if (!r.ok) throw new Error("respuesta " + r.status);
+
+    firmas++;
+    pintarContador();
+    if (!reduce && window.gsap) gsap.from(elContador, { scale:.82, duration:.45, ease:"back.out(2)" });
+    mensaje("Firma registrada. Gracias, " + nombre.split(" ")[0] + ".", "ok");
+    document.getElementById("f-nombre").value = "";
+    document.getElementById("f-email").value = "";
+    document.getElementById("f-provincia").value = "";
+    document.getElementById("f-consent").checked = false;
+  } catch (e) {
+    mensaje("No se ha podido registrar la firma. Inténtalo de nuevo en unos minutos.", "error");
+  } finally {
+    boton.disabled = false;
+  }
+});
+
+/* ---- micro-interacciones con Motion (opcional, no bloqueante) ---- */
+if (!reduce) {
+  import("https://esm.sh/motion@11")
+    .then(({ animate }) => {
+      document.querySelectorAll(".linea, .tarjeta").forEach((c) => {
+        c.addEventListener("mouseenter", () => animate(c, { y:-4 }, { duration:.22, ease:"easeOut" }));
+        c.addEventListener("mouseleave", () => animate(c, { y:0 },  { duration:.22, ease:"easeOut" }));
+      });
+    })
+    .catch(() => { /* sin Motion la página funciona igual */ });
+}
+</script>
+</body>
+</html>
